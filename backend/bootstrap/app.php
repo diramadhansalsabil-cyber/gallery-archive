@@ -16,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Token-based Sanctum auth for decoupled SPA (Vercel + Railway/Render)
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(function (Request $request) {
@@ -45,6 +45,21 @@ return Application::configure(basePath: dirname(__DIR__))
                 return response()->json([
                     'message' => $e->getMessage() ?: 'Terjadi kesalahan.',
                 ], $e->getStatusCode());
+            }
+        });
+
+        $exceptions->render(function (\Throwable $e, Request $request) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                $payload = [
+                    'message' => 'Server error.',
+                ];
+
+                if (config('app.debug')) {
+                    $payload['error'] = $e->getMessage();
+                    $payload['exception'] = class_basename($e);
+                }
+
+                return response()->json($payload, 500);
             }
         });
     })->create();

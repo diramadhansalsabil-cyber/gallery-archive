@@ -14,30 +14,38 @@ if [ -z "$FRONTEND_URL" ] && [ -n "$APP_URL" ]; then
   export FRONTEND_URL="$APP_URL"
 fi
 
-# Ensure APP_KEY exists so artisan commands can run
-if [ -z "$APP_KEY" ]; then
-  echo "WARNING: APP_KEY is empty. Generating temporary key..."
-  export APP_KEY="$(php artisan key:generate --force --show 2>/dev/null || true)"
-fi
+# Safer defaults if not provided
+export CACHE_STORE="${CACHE_STORE:-file}"
+export SESSION_DRIVER="${SESSION_DRIVER:-file}"
+export QUEUE_CONNECTION="${QUEUE_CONNECTION:-sync}"
+export LOG_CHANNEL="${LOG_CHANNEL:-stderr}"
 
 php artisan config:clear || true
+php artisan cache:clear || true
 
-# Retry migrations briefly while DB becomes ready
-i=1
-while [ "$i" -le 10 ]; do
-  if php artisan migrate --force; then
-    break
+if [ -n "$DB_HOST" ] || [ -n "$DB_URL" ] || [ -n "$DATABASE_URL" ]; then
+  echo "Running database migrations..."
+  i=1
+  while [ "$i" -le 15 ]; do
+    if php artisan migrate --force; then
+      echo "Migrations completed."
+      break
+    fi
+    echo "Migration attempt $i failed, retrying in 3s..."
+    i=$((i + 1))
+    sleep 3
+  done
+
+  if [ "${RUN_SEEDER:-false}" = "true" ]; then
+    echo "Running database seeder..."
+    php artisan db:seed --force || true
   fi
-  echo "Migration attempt $i failed, retrying in 3s..."
-  i=$((i + 1))
-  sleep 3
-done
-
-if [ "${RUN_SEEDER:-false}" = "true" ]; then
-  php artisan db:seed --force || true
+else
+  echo "WARNING: DB_HOST/DB_URL not set. Skipping migrations."
 fi
 
 php artisan config:cache || true
-php artisan route:cache || true
+# Avoid route:cache issues; controller routes are fine but keep it optional
+php artisan route:clear || true
 
 exec "$@"
