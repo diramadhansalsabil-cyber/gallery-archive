@@ -1,0 +1,27 @@
+flowchart TB
+    Root["Gallery Archive"]
+
+    Root --> Frontend["frontend/"]
+    Root --> Backend["backend/"]
+    Root --> Scripts["scripts/"]
+    Root --> Docs["docs/"]
+
+    Frontend --> AppTsx["src/App.tsx Router"]
+    Frontend --> Pages["src/pages/"]
+    Frontend --> ApiClient["src/api/"]
+    Frontend --> Layouts["src/layouts/"]
+
+    Pages --> PublicPages["public/ Dashboard"]
+    Pages --> AdminPages["admin/ Login Folders QR"]
+
+    Backend --> Controllers["Controllers/Api"]
+    Backend --> Models["Models Admin Folder LinkFoto"]
+    Backend --> Services["Services"]
+    Backend --> Routes["routes/api.php"]
+    Backend --> PublicSpa["public/spa.html"]
+
+    Scripts --> BuildApp["build-app.mjs"]
+    BuildApp -->|"build SPA"| PublicSpa
+
+    AppTsx --> Pages
+    ApiClient --> Controllers

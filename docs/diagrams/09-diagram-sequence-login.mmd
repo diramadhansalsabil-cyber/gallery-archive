@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant Admin
+    participant Frontend
+    participant API as Laravel API
+    participant DB as Database
+
+    Admin->>Frontend: Buka /admin/login
+    Admin->>Frontend: Input username password
+    Frontend->>API: POST /api/login
+    API->>DB: Cek admins
+    DB-->>API: Data admin valid
+    API-->>Frontend: Bearer token Sanctum
+    Frontend->>Frontend: Simpan gallery_archive_token
+    Frontend->>API: GET /api/me Authorization Bearer
+    API-->>Frontend: Profil admin
+    Frontend-->>Admin: Redirect ke /admin dashboard

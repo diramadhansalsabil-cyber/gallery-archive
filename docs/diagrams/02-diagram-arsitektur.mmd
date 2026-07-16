@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph clientLayer ["Lapisan Presentasi"]
+        Browser["Browser React SPA"]
+        AdminUI["Portal Admin"]
+        PublicUI["Portal Karyawan Publik"]
+        Browser --- AdminUI
+        Browser --- PublicUI
+    end
+
+    subgraph appLayer ["Lapisan Aplikasi"]
+        LaravelAPI["Laravel 12 API"]
+        Sanctum["Sanctum Auth"]
+        Services["Services dan Repositories"]
+        LaravelAPI --- Sanctum
+        LaravelAPI --- Services
+    end
+
+    subgraph dataLayer ["Lapisan Data"]
+        NeonDB[("Neon PostgreSQL / SQLite")]
+        Drive["Google Drive Foto"]
+    end
+
+    AdminUI -->|"Bearer token CRUD"| LaravelAPI
+    PublicUI -->|"GET public API"| LaravelAPI
+    Services --> NeonDB
+    PublicUI -->|"buka url_drive"| Drive
+    AdminUI -->|"paste URL Drive"| LaravelAPI

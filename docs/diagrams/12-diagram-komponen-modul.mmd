@@ -1,0 +1,24 @@
+flowchart TB
+    AppTsx["App.tsx Router"]
+
+    AppTsx --> PublicLayout["PublicLayout"]
+    AppTsx --> AdminLayout["AdminLayout"]
+    AppTsx --> AuthCtx["AuthContext"]
+
+    PublicLayout --> PublicDash["PublicDashboardPage"]
+    AdminLayout --> LoginPage["LoginPage"]
+    AdminLayout --> AdminDash["AdminDashboardPage"]
+    AdminLayout --> FoldersPage["FoldersPage"]
+    AdminLayout --> QrPage["QrCodePage"]
+
+    PublicDash --> ApiClient["api/client.ts services.ts"]
+    AdminDash --> ApiClient
+    FoldersPage --> ApiClient
+    LoginPage --> AuthCtx
+    AuthCtx --> ApiClient
+
+    ApiClient --> Controllers["API Controllers"]
+    Controllers --> Services["Services"]
+    Services --> Repos["Repositories"]
+    Repos --> Models["Models Admin Folder LinkFoto"]
+    Models --> DB[("PostgreSQL / SQLite")]

@@ -1,0 +1,26 @@
+flowchart TD
+    Start([Admin mulai]) --> Login{Sudah login?}
+    Login -->|Tidak| DoLogin[Login admin]
+    DoLogin --> OpenFolders[Buka Kelola Folder dan Link]
+    Login -->|Ya| OpenFolders
+
+    OpenFolders --> Aksi{Pilih aksi}
+    Aksi -->|Tambah folder| AddFolder[Isi nama dan deskripsi]
+    Aksi -->|Edit folder| EditFolder[Ubah data folder]
+    Aksi -->|Hapus folder| DelFolder[Hapus folder cascade link]
+    Aksi -->|Tambah link| AddLink[Isi nama dan URL Drive]
+    Aksi -->|Edit link| EditLink[Ubah data link]
+    Aksi -->|Hapus link| DelLink[Hapus link]
+    Aksi -->|QR Code| GenQR[Generate unduh atau cetak QR]
+
+    AddFolder --> Validasi[Validasi dan simpan]
+    EditFolder --> Validasi
+    DelFolder --> Validasi
+    AddLink --> CekURL{URL drive.google.com?}
+    CekURL -->|Tidak| Tolak[Tolak validasi]
+    Tolak --> AddLink
+    CekURL -->|Ya| Validasi
+    EditLink --> Validasi
+    DelLink --> Validasi
+    GenQR --> Selesai
+    Validasi --> Selesai([Katalog publik terbarui])

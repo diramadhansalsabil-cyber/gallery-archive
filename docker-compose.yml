@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    env_file:
+      - ./backend/.env
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      FRONTEND_URL: http://localhost:8000
+      RUN_SEEDER: "true"
+      LOG_CHANNEL: stderr
+    volumes:
+      - ./backend/storage:/var/www/html/storage
+    restart: unless-stopped
+
+  # Optional: local Postgres if you don't use Neon yet
+  # db:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     POSTGRES_DB: gallery_archive
+  #     POSTGRES_USER: gallery
+  #     POSTGRES_PASSWORD: secret
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+
+# volumes:
+#   pgdata:

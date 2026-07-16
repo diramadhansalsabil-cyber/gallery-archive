@@ -1,0 +1,14 @@
+flowchart LR
+    Admin((Admin))
+    Karyawan((Karyawan))
+    Sistem["Gallery Archive Sistem"]
+    Drive[(Google Drive)]
+    DB[(Database Metadata)]
+
+    Admin -->|"folder link login QR"| Sistem
+    Karyawan -->|"browse cari buka link"| Sistem
+    Sistem -->|"katalog status inventori"| Admin
+    Sistem -->|"daftar folder dan link"| Karyawan
+    Sistem -->|"simpan metadata"| DB
+    Sistem -->|"arahkan url_drive"| Drive
+    Karyawan -->|"lihat unduh foto"| Drive

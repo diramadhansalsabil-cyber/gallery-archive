@@ -1,0 +1,20 @@
+flowchart TB
+    User["Pengguna Browser"]
+
+    subgraph hosting ["Hosting"]
+        App["Docker App React SPA plus Laravel"]
+        VercelOpt["Opsional Vercel Frontend"]
+        Railway["Railway atau Render"]
+    end
+
+    subgraph cloudData ["Cloud Data"]
+        Neon[("Neon PostgreSQL")]
+        Drive["Google Drive"]
+    end
+
+    User -->|"HTTPS"| App
+    User -->|"HTTPS opsional"| VercelOpt
+    VercelOpt -->|"API HTTPS"| Railway
+    App --> Railway
+    Railway --> Neon
+    User -->|"buka tautan foto"| Drive

@@ -1,0 +1,20 @@
+flowchart LR
+    Admin((Admin))
+    Karyawan((Karyawan))
+    Sistem((Gallery Archive))
+
+    Admin -->|Login| UC1[Login admin]
+    Admin -->|Kelola| UC2[CRUD folder]
+    Admin -->|Kelola| UC3[CRUD link Drive]
+    Admin -->|Lihat| UC4[Dashboard statistik]
+    Admin -->|Generate| UC5[Generate QR Code]
+
+    Karyawan -->|Akses| UC6[Browse folder]
+    Karyawan -->|Cari| UC7[Search folder atau link]
+    Karyawan -->|Buka| UC8[Buka tautan Google Drive]
+    Karyawan -->|Scan| UC9[Scan QR ke dashboard]
+
+    Sistem -->|Simpan metadata| UC2
+    Sistem -->|Simpan metadata| UC3
+    Sistem -->|Sajikan katalog| UC6
+    Sistem -->|Validasi URL Drive| UC3

@@ -1,0 +1,37 @@
+erDiagram
+    admins ||--o{ personal_access_tokens : "memiliki"
+    folders ||--o{ link_fotos : "berisi"
+
+    admins {
+        bigint id PK
+        string username UK
+        string password
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    personal_access_tokens {
+        bigint id PK
+        string tokenable_type
+        bigint tokenable_id
+        string name
+        string token
+        timestamp created_at
+    }
+
+    folders {
+        bigint id PK
+        string nama_folder
+        text deskripsi
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    link_fotos {
+        bigint id PK
+        bigint folder_id FK
+        string nama_link
+        string url_drive
+        timestamp created_at
+        timestamp updated_at
+    }

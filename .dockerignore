@@ -1,0 +1,17 @@
+# Ignore files that should not be sent to Docker build context
+.git
+.github
+**/node_modules
+frontend/node_modules
+backend/vendor
+backend/node_modules
+frontend/dist
+backend/storage/logs/*
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+**/.env
+**/.env.local
+composer.phar
+*.md
+.cursor

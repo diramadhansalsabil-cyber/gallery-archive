@@ -1,0 +1,13 @@
+flowchart TD
+    Start([Mulai]) --> LoginAdmin[Admin login]
+    LoginAdmin --> BuatFolder[Buat folder katalog]
+    BuatFolder --> TambahLink[Tambah link Google Drive]
+    TambahLink --> Publikasi[Katalog tersedia di dashboard publik]
+    Publikasi --> Distribusi{Distribusi akses?}
+    Distribusi -->|QR Code| GenerateQR[Generate dan cetak QR]
+    Distribusi -->|URL langsung| BukaDash[Karyawan buka dashboard]
+    GenerateQR --> BukaDash
+    BukaDash --> Cari[Cari atau pilih folder]
+    Cari --> BukaLink[Klik tautan Drive]
+    BukaLink --> LihatFoto[Lihat atau unduh foto di Google Drive]
+    LihatFoto --> Selesai([Selesai])

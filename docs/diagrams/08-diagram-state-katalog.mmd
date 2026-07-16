@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> TidakAda: belum dibuat
+    TidakAda --> Aktif: Admin buat folder atau link
+    Aktif --> Aktif: Admin edit data
+    Aktif --> Dihapus: Admin hapus
+    Dihapus --> [*]
+
+    note right of Aktif
+        Tersedia di dashboard publik
+        Dapat dicari karyawan
+    end note

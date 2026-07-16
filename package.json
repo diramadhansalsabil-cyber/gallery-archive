@@ -1,0 +1,16 @@
+{
+  "name": "gallery-archive",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Gallery Archive — Google Drive photo index",
+  "scripts": {
+    "dev": "npm run dev --prefix frontend",
+    "dev:api": "php backend/artisan serve --host=127.0.0.1 --port=8000",
+    "build": "npm run build --prefix frontend",
+    "build:app": "node scripts/build-app.mjs",
+    "start": "php backend/artisan serve --host=0.0.0.0 --port=${PORT:-8000}",
+    "migrate": "php backend/artisan migrate --force",
+    "seed": "php backend/artisan db:seed --force",
+    "setup": "node scripts/setup.mjs"
+  }
+}

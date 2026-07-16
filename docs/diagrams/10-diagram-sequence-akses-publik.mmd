@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant Karyawan
+    participant Frontend
+    participant API as Laravel API
+    participant DB as Database
+    participant Drive as Google Drive
+
+    Karyawan->>Frontend: Buka /dashboard atau scan QR
+    Frontend->>API: GET /api/public/dashboard
+    API->>DB: Ambil folders dan link_fotos
+    DB-->>API: Metadata katalog
+    API-->>Frontend: JSON folder dan link
+    Frontend-->>Karyawan: Tampilkan daftar folder
+    Karyawan->>Frontend: Pilih folder atau cari
+    Frontend->>API: GET /api/public/folders/id atau /search
+    API-->>Frontend: Detail link
+    Karyawan->>Drive: Klik url_drive
+    Drive-->>Karyawan: Lihat atau unduh foto
