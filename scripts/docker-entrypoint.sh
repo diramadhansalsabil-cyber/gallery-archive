@@ -14,11 +14,16 @@ if [ -z "$FRONTEND_URL" ] && [ -n "$APP_URL" ]; then
   export FRONTEND_URL="$APP_URL"
 fi
 
-# Safer defaults if not provided
-export CACHE_STORE="${CACHE_STORE:-file}"
-export SESSION_DRIVER="${SESSION_DRIVER:-file}"
+# Safer defaults for Railway (Sanctum uses tokens, not DB sessions)
+export CACHE_STORE=file
+export SESSION_DRIVER=file
 export QUEUE_CONNECTION="${QUEUE_CONNECTION:-sync}"
 export LOG_CHANNEL="${LOG_CHANNEL:-stderr}"
+
+# Support Neon/Railway connection URL aliases
+if [ -n "$DATABASE_URL" ] && [ -z "$DB_URL" ]; then
+  export DB_URL="$DATABASE_URL"
+fi
 
 php artisan config:clear || true
 php artisan cache:clear || true
