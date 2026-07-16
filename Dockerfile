@@ -6,8 +6,8 @@ COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
 ENV VITE_API_URL=/api
-ENV VITE_APP_NAME=Gallery Archive
-ENV NODE_OPTIONS=--max-old-space-size=1024
+ENV VITE_APP_NAME="Gallery Archive"
+ENV NODE_OPTIONS="--max-old-space-size=1024"
 # Skip tsc in Docker to reduce memory; Vite still type-checks during transform
 RUN npx vite build
 
